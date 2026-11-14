@@ -534,7 +534,7 @@
     .form-card-wrap {
       flex: 1; overflow-y: auto;
       display: flex; align-items: flex-start; justify-content: center;
-      padding: 16px;
+      padding: 16px 16px 40px;
     }
     .form-card {
       background: #fff;
@@ -1670,6 +1670,18 @@ function showToast(msg, type = '') {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
 }
+
+// ── KEYBOARD / SCROLL FIX ──
+// When the soft keyboard opens on a tablet it covers the form.
+// scrollIntoView after a short delay (keyboard animation ~300ms) brings
+// the focused input above the keyboard. The form-card-wrap already has
+// overflow-y:auto so it can scroll.
+document.addEventListener('focusin', function(e) {
+  if (!e.target.matches('input, select, textarea')) return;
+  setTimeout(function() {
+    e.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 350);
+});
 </script>
 <p style="position:fixed;bottom:8px;right:12px;margin:0;font-size:0.7rem;color:rgba(0,0,0,0.3);z-index:10;">
   Powered by <a href="https://www.elmorilx.com/" target="_blank" rel="noopener" style="color:rgba(0,0,0,0.4);text-decoration:none;">Elmoril</a>
