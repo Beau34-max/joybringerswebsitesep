@@ -1672,16 +1672,22 @@ function showToast(msg, type = '') {
 }
 
 // ── KEYBOARD / SCROLL FIX ──
-// When the soft keyboard opens on a tablet it covers the form.
-// scrollIntoView after a short delay (keyboard animation ~300ms) brings
-// the focused input above the keyboard. The form-card-wrap already has
-// overflow-y:auto so it can scroll.
+// scrollIntoView on focusin handles the normal browser case.
+// visualViewport.resize handles fullscreen/kiosk mode where Android
+// overlays the keyboard without reflowing the layout.
+function scrollFocusedIntoView() {
+  var el = document.activeElement;
+  if (el && el.matches('input, select, textarea')) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
 document.addEventListener('focusin', function(e) {
   if (!e.target.matches('input, select, textarea')) return;
-  setTimeout(function() {
-    e.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, 350);
+  setTimeout(scrollFocusedIntoView, 350);
 });
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', scrollFocusedIntoView);
+}
 </script>
 <p style="position:fixed;bottom:8px;right:12px;margin:0;font-size:0.7rem;color:rgba(0,0,0,0.3);z-index:10;">
   Powered by <a href="https://www.elmorilx.com/" target="_blank" rel="noopener" style="color:rgba(0,0,0,0.4);text-decoration:none;">Elmoril</a>
