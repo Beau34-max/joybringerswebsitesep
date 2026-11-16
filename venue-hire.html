@@ -97,6 +97,20 @@
     .vh-cal-selected { margin-top:10px; background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:8px; padding:10px 14px; font-size:13.5px; color:#065f46; font-weight:600; }
     .vh-cal-loading { padding:40px; text-align:center; color:#9ca3af; font-size:13px; }
 
+    /* ── Booking type toggle ── */
+    .vh-booking-type { display:flex; border:1.5px solid #e5e7eb; border-radius:10px; overflow:hidden; margin-bottom:4px; }
+    .vh-booking-type input[type=radio] { display:none; }
+    .vh-booking-type label { flex:1; padding:11px 16px; text-align:center; cursor:pointer; font-size:14px; font-weight:600; color:#374151; background:#fff; transition:.15s; margin:0; }
+    .vh-booking-type label:first-of-type { border-right:1.5px solid #e5e7eb; }
+    .vh-booking-type input[type=radio]:checked + label { background:#006526; color:#fff; }
+
+    /* ── Range calendar ── */
+    .vh-cal-day.range-start { background:#006526 !important; color:#fff !important; font-weight:700; border-radius:8px 0 0 8px !important; }
+    .vh-cal-day.range-end   { background:#006526 !important; color:#fff !important; font-weight:700; border-radius:0 8px 8px 0 !important; }
+    .vh-cal-day.in-range    { background:#dcfce7 !important; color:#166534 !important; border-radius:0 !important; font-weight:600; }
+    .vh-cal-day.range-start.range-end { border-radius:8px !important; }
+    .vh-range-hint { margin-top:8px; font-size:12.5px; color:#6b7280; }
+
     /* Footer */
     .jb-footer { background:#003d14; color:#fff; padding:60px 0 32px; font-size:14px; }
     .jb-footer-brand { font-size:1.5rem; font-weight:800; color:#fff; margin-bottom:8px; }
@@ -245,9 +259,22 @@
               <option>Other</option>
             </select>
           </div>
+          <div class="col-12 form-group">
+            <label>Booking Type <span class="req">*</span></label>
+            <div class="vh-booking-type">
+              <input type="radio" name="booking_type" id="bt_single" value="single" checked onchange="onBookingTypeChange()">
+              <label for="bt_single"><i class="fas fa-calendar-day mr-2"></i>Single Day</label>
+              <input type="radio" name="booking_type" id="bt_multi" value="multi" onchange="onBookingTypeChange()">
+              <label for="bt_multi"><i class="fas fa-calendar-week mr-2"></i>Multiple Days</label>
+            </div>
+          </div>
+
           <div class="col-12 form-group" id="cal-group">
-            <label>Event Date <span class="req">*</span></label>
-            <input type="hidden" id="event_date" required>
+            <label id="cal-label">Event Date <span class="req">*</span></label>
+            <input type="hidden" id="event_date">
+            <input type="hidden" id="event_start_date">
+            <input type="hidden" id="event_end_date">
+            <input type="hidden" id="num_days" value="1">
             <div id="vh-calendar" class="vh-cal"></div>
             <div id="vh-cal-legend" class="vh-cal-legend">
               <span><span class="vh-cal-dot available"></span> Available</span>
@@ -497,9 +524,14 @@
         else el.classList.remove('is-invalid');
       });
       // Date comes from calendar picker
-      if (!document.getElementById('event_date').value) {
+      var isMulti = document.getElementById('bt_multi').checked;
+      var startDate = document.getElementById('event_start_date').value;
+      var endDate   = document.getElementById('event_end_date').value;
+      var dateOk    = isMulti ? (startDate && endDate) : startDate;
+      if (!dateOk) {
         document.getElementById('vh-calendar').style.outline = '2px solid #dc3545';
         document.getElementById('vh-calendar').style.borderRadius = '12px';
+        if (isMulti && startDate && !endDate) alert('Please select an end date for your multi-day booking.');
         ok = false;
       } else {
         document.getElementById('vh-calendar').style.outline = '';
@@ -555,7 +587,11 @@
       email:                    document.getElementById('email').value.trim(),
       event_name:               document.getElementById('event_name').value.trim(),
       event_type:               document.getElementById('event_type').value,
-      event_date:               document.getElementById('event_date').value,
+      booking_type:             document.querySelector('input[name="booking_type"]:checked')?.value || 'single',
+      event_date:               document.getElementById('event_start_date').value || document.getElementById('event_date').value,
+      event_start_date:         document.getElementById('event_start_date').value || document.getElementById('event_date').value,
+      event_end_date:           document.getElementById('event_end_date').value || document.getElementById('event_date').value,
+      num_days:                 parseInt(document.getElementById('num_days').value) || 1,
       expected_attendance:      document.getElementById('expected_attendance').value,
       setup_time:               document.getElementById('setup_time').value,
       event_start_time:         document.getElementById('event_start_time').value,
@@ -601,8 +637,38 @@
   }
 
   /* ── Availability Calendar ─────────────────────────────── */
-  var calBookedDates = {};   // { 'YYYY-MM-DD': 'confirmed'|'pending' }
+  var calBookedDates = {};
   var calYear, calMonth;
+  var calRangeStart = null;
+  var calRangeEnd   = null;
+
+  function dateFmt(y, m, d) { return y + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0'); }
+  function dateFromStr(s) { var p = s.split('-'); return new Date(p[0], p[1]-1, p[2]); }
+  function dateDiffDays(a, b) { return Math.round((dateFromStr(b) - dateFromStr(a)) / 86400000); }
+  function dateDisplayLong(s) { var p = s.split('-'); return new Date(p[0], p[1]-1, p[2]).toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' }); }
+  function dateDisplayShort(s) { var p = s.split('-'); return new Date(p[0], p[1]-1, p[2]).toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' }); }
+
+  function hasBookedInRange(start, end) {
+    var cur = new Date(dateFromStr(start));
+    var last = dateFromStr(end);
+    while (cur <= last) {
+      var s = dateFmt(cur.getFullYear(), cur.getMonth(), cur.getDate());
+      if (calBookedDates[s]) return true;
+      cur.setDate(cur.getDate() + 1);
+    }
+    return false;
+  }
+
+  function onBookingTypeChange() {
+    // Reset selection when switching type
+    calRangeStart = null; calRangeEnd = null;
+    document.getElementById('event_date').value = '';
+    document.getElementById('event_start_date').value = '';
+    document.getElementById('event_end_date').value = '';
+    document.getElementById('num_days').value = '1';
+    document.getElementById('vh-cal-selected').style.display = 'none';
+    calRender();
+  }
 
   function calInit() {
     var now = new Date();
@@ -627,13 +693,13 @@
   }
 
   function calRender() {
-    var today    = new Date();
-    today.setHours(0,0,0,0);
+    var today    = new Date(); today.setHours(0,0,0,0);
     var firstDay = new Date(calYear, calMonth, 1);
     var lastDay  = new Date(calYear, calMonth + 1, 0);
-    var startDow = (firstDay.getDay() + 6) % 7; // Mon=0
+    var startDow = (firstDay.getDay() + 6) % 7;
     var months   = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     var days     = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    var isMulti  = document.getElementById('bt_multi').checked;
 
     var html = '<div class="vh-cal-header">';
     html += '<button type="button" class="vh-cal-nav" onclick="calPrev()">&#8249;</button>';
@@ -642,44 +708,98 @@
     html += '</div><div class="vh-cal-grid">';
 
     days.forEach(function(d) { html += '<div class="vh-cal-dow">' + d + '</div>'; });
-
     for (var i = 0; i < startDow; i++) html += '<div class="vh-cal-day empty"></div>';
 
-    var selectedVal = document.getElementById('event_date').value;
-
     for (var d = 1; d <= lastDay.getDate(); d++) {
-      var dateObj  = new Date(calYear, calMonth, d);
-      var dateStr  = calYear + '-' + String(calMonth+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
-      var status   = calBookedDates[dateStr];
-      var isPast   = dateObj < today;
-      var isToday  = dateObj.getTime() === today.getTime();
-      var isSel    = dateStr === selectedVal;
-      var cls      = 'vh-cal-day';
+      var dateObj = new Date(calYear, calMonth, d);
+      var dateStr = dateFmt(calYear, calMonth, d);
+      var status  = calBookedDates[dateStr];
+      var isPast  = dateObj < today;
+      var isToday = dateObj.getTime() === today.getTime();
+      var cls     = 'vh-cal-day';
 
-      if (isPast)               cls += ' past';
+      if (isPast)                      cls += ' past';
       else if (status === 'confirmed') cls += ' booked';
       else if (status === 'pending')   cls += ' tentative';
       else                             cls += ' available';
-      if (isToday && !isPast)   cls += ' today';
-      if (isSel)                cls += ' selected';
+      if (isToday && !isPast) cls += ' today';
+
+      // Range / single highlighting
+      if (isMulti) {
+        if (calRangeStart && calRangeEnd) {
+          if (dateStr === calRangeStart) cls += ' range-start';
+          else if (dateStr === calRangeEnd) cls += ' range-end';
+          else if (dateStr > calRangeStart && dateStr < calRangeEnd) cls += ' in-range';
+        } else if (calRangeStart && dateStr === calRangeStart) {
+          cls += ' range-start range-end';
+        }
+      } else {
+        if (dateStr === calRangeStart) cls += ' selected';
+      }
 
       var click = (!isPast && !status) ? 'onclick="calSelect(\'' + dateStr + '\')"' : '';
       html += '<div class="' + cls + '" ' + click + ' title="' + dateStr + '">' + d + '</div>';
     }
-
     html += '</div>';
+
+    // Range hint for multi-day
+    if (isMulti) {
+      html += '<div class="vh-range-hint">';
+      if (!calRangeStart) html += '<i class="fas fa-mouse-pointer mr-1"></i>Click to select your <strong>start date</strong>';
+      else if (!calRangeEnd) html += '<i class="fas fa-mouse-pointer mr-1"></i>Now click your <strong>end date</strong>';
+      html += '</div>';
+    }
+
     document.getElementById('vh-calendar').innerHTML = html;
   }
 
   function calSelect(dateStr) {
-    document.getElementById('event_date').value = dateStr;
-    document.getElementById('event_date').classList.remove('is-invalid');
-    var parts   = dateStr.split('-');
-    var display = new Date(parts[0], parts[1]-1, parts[2])
-      .toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
-    var sel = document.getElementById('vh-cal-selected');
-    sel.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Selected: <strong>' + display + '</strong>';
-    sel.style.display = 'block';
+    var isMulti = document.getElementById('bt_multi').checked;
+
+    if (!isMulti) {
+      // Single day
+      calRangeStart = dateStr; calRangeEnd = dateStr;
+      document.getElementById('event_start_date').value = dateStr;
+      document.getElementById('event_end_date').value   = dateStr;
+      document.getElementById('event_date').value       = dateStr;
+      document.getElementById('num_days').value         = '1';
+      var sel = document.getElementById('vh-cal-selected');
+      sel.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Selected: <strong>' + dateDisplayLong(dateStr) + '</strong>';
+      sel.style.display = 'block';
+      document.getElementById('vh-calendar').style.outline = '';
+      calRender();
+      return;
+    }
+
+    // Multi-day range
+    if (!calRangeStart || (calRangeStart && calRangeEnd)) {
+      // Begin new range
+      calRangeStart = dateStr; calRangeEnd = null;
+      document.getElementById('event_start_date').value = '';
+      document.getElementById('event_end_date').value   = '';
+      document.getElementById('event_date').value       = '';
+      document.getElementById('num_days').value         = '';
+      document.getElementById('vh-cal-selected').style.display = 'none';
+    } else {
+      // Complete the range
+      var start = dateStr < calRangeStart ? dateStr : calRangeStart;
+      var end   = dateStr < calRangeStart ? calRangeStart : dateStr;
+      if (hasBookedInRange(start, end)) {
+        alert('One or more dates in this range are already booked or tentative. Please choose different dates.');
+        calRangeStart = null; calRangeEnd = null;
+        calRender(); return;
+      }
+      calRangeStart = start; calRangeEnd = end;
+      var days = dateDiffDays(start, end) + 1;
+      document.getElementById('event_start_date').value = start;
+      document.getElementById('event_end_date').value   = end;
+      document.getElementById('event_date').value       = start;
+      document.getElementById('num_days').value         = days;
+      document.getElementById('vh-calendar').style.outline = '';
+      var sel = document.getElementById('vh-cal-selected');
+      sel.innerHTML = '<i class="fas fa-check-circle mr-2"></i><strong>' + days + ' day' + (days > 1 ? 's' : '') + '</strong>: ' + dateDisplayShort(start) + ' — ' + dateDisplayShort(end);
+      sel.style.display = 'block';
+    }
     calRender();
   }
 
@@ -694,10 +814,8 @@
     calRender();
   }
 
-  // Load calendar when step 2 is shown
+  // Load calendar when step 2 is first shown
   var _calLoaded = false;
-  var _origNextStep = nextStep;
-  // patch: init calendar the first time step 2 becomes visible
   document.querySelector('[onclick="nextStep(1)"]').addEventListener('click', function() {
     if (!_calLoaded) { _calLoaded = true; setTimeout(calInit, 50); }
   });
