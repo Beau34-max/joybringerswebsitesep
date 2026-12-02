@@ -37,12 +37,17 @@
     { "source": "/api/send-confirmation", "destination": "/api/send-confirmation.js" },
     { "source": "/api/success-stories", "destination": "/api/success-stories.js" },
     { "source": "/api/generate-story-cron", "destination": "/api/generate-story-cron.js" },
-    { "source": "/api/digital-learning-checkout", "destination": "/api/digital-learning-checkout.js" }
+    { "source": "/api/digital-learning-checkout", "destination": "/api/digital-learning-checkout.js" },
+    { "source": "/api/ping", "destination": "/api/ping.js" }
   ],
   "crons": [
     {
       "path": "/api/generate-story-cron",
       "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/ping",
+      "schedule": "0 3 * * *"
     }
   ]
 }
