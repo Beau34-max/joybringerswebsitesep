@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "id": "parentconnect-coordinator",
+      "title": "ParentConnect Coordinator",
+      "category": "community",
+      "catLabel": "Community & Education",
+      "catColor": "#b45309",
+      "icon": "fa-users",
+      "location": "Online / Newcastle",
+      "commitment": "4–6 hrs/week",
+      "tier": "senior",
+      "urgent": false,
+      "positions": 1,
+      "summary": "Lead and coordinate the ParentConnect programme — a dedicated support space for parents, carers, and families connected to Joybringers.",
+      "about": "The ParentConnect Coordinator is the dedicated lead for Joybringers' parent and carer engagement programme. Running three times a year (January, May, September), ParentConnect brings together mums, dads, single parents, and carers for practical discussions, wellbeing support, and community connection. This is a one-person role responsible for the full delivery of each session — from planning to follow-up — building lasting relationships with the families Joybringers serves.",
+      "responsibilities": [
+        "Plan and deliver ParentConnect sessions (January, May and September each year)",
+        "Develop session content covering parenting support, wellbeing and community topics",
+        "Manage online session logistics (Teams links, reminders, registrations)",
+        "Liaise with families to understand their needs and shape future sessions",
+        "Maintain a register of participants and follow up after each session",
+        "Work closely with programme coordinators to ensure joined-up family support",
+        "Report session outcomes to the Operations & Community Coordinator"
+      ],
+      "requirements": [
+        "Experience engaging with families, parents or carers in a community or support setting",
+        "Confident facilitating online and in-person group sessions",
+        "Warm, empathetic and approachable communication style",
+        "Good organisational skills — able to manage scheduling and follow-up independently",
+        "Enhanced DBS check required (we will support this)",
+        "Understanding of safeguarding principles"
+      ],
+      "gains": [
+        "Sole lead experience running a named Joybringers programme",
+        "Family and community engagement skills",
+        "Enhanced DBS certificate",
+        "Certificate of volunteering and reference letter"
+      ],
+      "open": true
+    },
+    {
       "id": "discover-coordinator",
       "title": "Discover Programme Coordinator (Ages 7–11)",
       "category": "community",
