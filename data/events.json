@@ -100,7 +100,8 @@
       "image": "images/events/rp.jpg",
       "featured": true,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "programmeType": "general"
     },
     {
       "title": "ParentConnect Online Programme — September 2027",
