@@ -1,6 +1,117 @@
 {
   "items": [
     {
+      "id": "discover-coordinator",
+      "title": "Discover Programme Coordinator (Ages 7–11)",
+      "category": "community",
+      "catLabel": "Community & Education",
+      "catColor": "#b45309",
+      "icon": "fa-child",
+      "location": "Newcastle",
+      "commitment": "6–10 hrs/week",
+      "tier": "senior",
+      "urgent": true,
+      "summary": "Lead and coordinate the Discover programme for children aged 7–11, delivering engaging activities that build confidence, creativity and essential skills.",
+      "about": "The Discover Programme Coordinator takes ownership of Joybringers' youngest age group, planning and delivering a structured calendar of sessions that help children aged 7–11 learn, grow and thrive. Working under the Operations & Community Coordinator, you will be the dedicated point of contact for this cohort — managing session delivery, volunteer support, safeguarding, and participant progress.",
+      "responsibilities": [
+        "Plan, coordinate and deliver weekly sessions for children aged 7–11",
+        "Recruit, brief and support session volunteers for the Discover cohort",
+        "Track attendance, progress and wellbeing of each participant",
+        "Liaise with parents, guardians and schools where appropriate",
+        "Ensure all safeguarding policies are followed at every session",
+        "Report monthly to the Operations & Community Coordinator",
+        "Contribute to programme improvement and new session ideas"
+      ],
+      "requirements": [
+        "Experience working with children aged 7–11 in an educational or community setting",
+        "Enhanced DBS check required (we will support this)",
+        "Understanding of safeguarding and child protection principles",
+        "Strong organisational and communication skills",
+        "Reliable, enthusiastic and committed to young people's development"
+      ],
+      "gains": [
+        "Programme leadership experience in a registered charity",
+        "Enhanced DBS certificate",
+        "Safeguarding and youth work training",
+        "Certificate of volunteering and reference letter"
+      ],
+      "open": true
+    },
+    {
+      "id": "create-coordinator",
+      "title": "Create Programme Coordinator (Ages 12–17)",
+      "category": "community",
+      "catLabel": "Community & Education",
+      "catColor": "#b45309",
+      "icon": "fa-paint-brush",
+      "location": "Newcastle",
+      "commitment": "6–10 hrs/week",
+      "tier": "senior",
+      "urgent": true,
+      "summary": "Lead the Create programme for young people aged 12–17, running skills-based sessions in digital, creative, and practical disciplines.",
+      "about": "The Create Programme Coordinator is responsible for delivering Joybringers' flagship programme for teenagers aged 12–17. This age group explores coding, media, art, life skills and more. You will plan the session calendar, manage volunteer trainers, support participants and ensure the programme is a safe, inspiring environment for every young person.",
+      "responsibilities": [
+        "Plan, coordinate and deliver sessions for young people aged 12–17",
+        "Recruit and support volunteer trainers for the Create cohort",
+        "Track participant attendance, engagement and skill progression",
+        "Adapt sessions to meet the diverse interests and needs of teenagers",
+        "Maintain safeguarding standards across all sessions",
+        "Report monthly to the Operations & Community Coordinator",
+        "Identify and develop new session topics based on participant feedback"
+      ],
+      "requirements": [
+        "Experience working with teenagers in an educational, creative or community setting",
+        "Enhanced DBS check required (we will support this)",
+        "Confidence facilitating group activities and managing young people",
+        "Knowledge of digital skills, creative arts, or life skills (one or more)",
+        "Organised, dependable and passionate about youth development"
+      ],
+      "gains": [
+        "Programme coordination experience with real responsibility",
+        "Enhanced DBS certificate",
+        "Training in safeguarding, youth facilitation and leadership",
+        "Certificate of volunteering and reference letter"
+      ],
+      "open": true
+    },
+    {
+      "id": "future-ready-coordinator",
+      "title": "Future Ready Programme Coordinator (Ages 18–25)",
+      "category": "community",
+      "catLabel": "Community & Education",
+      "catColor": "#b45309",
+      "icon": "fa-user-graduate",
+      "location": "Newcastle / Hybrid",
+      "commitment": "6–10 hrs/week",
+      "tier": "senior",
+      "urgent": true,
+      "summary": "Coordinate the Future Ready programme for young adults aged 18–25, supporting them into employment, further education and independent living.",
+      "about": "The Future Ready Programme Coordinator leads Joybringers' programme for young adults aged 18–25 — a critical stage where the right support can transform life outcomes. You will design and deliver sessions covering employability, digital skills, financial literacy, CV writing, interview preparation and wellbeing. You will also connect participants with external opportunities, training and mentors.",
+      "responsibilities": [
+        "Plan and deliver a structured employability and life-skills programme for ages 18–25",
+        "Support participants with CV writing, job applications and interview preparation",
+        "Connect young adults with training providers, employers and community resources",
+        "Coordinate volunteer trainers and guest speakers",
+        "Monitor participant progress and produce monthly impact reports",
+        "Ensure a safe, inclusive and motivating environment for all participants",
+        "Report to the Operations & Community Coordinator"
+      ],
+      "requirements": [
+        "Experience supporting young adults into employment or further education",
+        "Enhanced DBS check required (we will support this)",
+        "Knowledge of the job market, apprenticeships, or further education pathways",
+        "Strong interpersonal skills and ability to build trust with young adults",
+        "Self-motivated, organised and committed to making a real difference"
+      ],
+      "gains": [
+        "Senior programme coordination experience in the third sector",
+        "Enhanced DBS certificate",
+        "Leadership and youth work training",
+        "Certificate of volunteering and reference letter"
+      ],
+      "open": true
+    },
+    {
       "id": "director-comms",
       "title": "Director of Communications Volunteer",
       "category": "operations",
