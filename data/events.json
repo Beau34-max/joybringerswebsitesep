@@ -320,7 +320,8 @@
       "image": "images/events/an.JPG",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "Joybringers FUNFAIR",
