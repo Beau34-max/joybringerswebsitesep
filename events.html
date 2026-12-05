@@ -841,7 +841,7 @@ $(document).ready(() => {
   fetch('/data/events.json')
     .then(r => r.json())
     .then(data => {
-      const events = data.items || [];
+      const events = (data.items || []).filter(e => !e.hidden);
   // Compare by date only (midnight), not time-of-day
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());

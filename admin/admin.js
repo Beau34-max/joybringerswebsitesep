@@ -294,20 +294,24 @@ function renderEventsList(filter = '') {
       : '<span class="badge bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle">Past</span>';
     const featuredBadge = e.featured  ? ' <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle"><i class="fas fa-star fa-xs"></i> Featured</span>' : '';
     const paidBadge     = e.paidEvent ? ' <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle"><i class="fas fa-ticket fa-xs"></i> Paid</span>' : '';
+    const hiddenBadge   = e.hidden    ? ' <span class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle"><i class="fas fa-eye-slash fa-xs"></i> Hidden</span>' : '';
     const imgSrc = e.image ? (e.image.startsWith('http') ? e.image : raw + e.image.replace(/^\//, '')) : '';
 
     return `
-      <div class="event-row">
+      <div class="event-row${e.hidden ? ' opacity-50' : ''}">
         <img class="event-row-thumb" src="${imgSrc}"
              onerror="this.style.background='#e5e7eb';this.removeAttribute('src')" alt="">
         <div class="event-row-info">
           <strong>${e.title}</strong>
           <small class="text-muted d-block">${fmtDate(e.date)}${e.time ? ' &bull; ' + e.time : ''} &bull; ${e.venue || '—'}</small>
-          <div class="mt-1">${statusBadge}${featuredBadge}${paidBadge}</div>
+          <div class="mt-1">${statusBadge}${featuredBadge}${paidBadge}${hiddenBadge}</div>
         </div>
         <div class="event-row-actions">
           <button class="btn btn-sm btn-outline-primary" onclick="openEditModal(${idx})">
             <i class="fas fa-pen"></i> Edit
+          </button>
+          <button class="btn btn-sm ${e.hidden ? 'btn-warning' : 'btn-outline-secondary'}" onclick="toggleHideEvent(${idx})" title="${e.hidden ? 'Show on live site' : 'Hide from live site'}">
+            <i class="fas fa-eye${e.hidden ? '' : '-slash'}"></i>
           </button>
           <button class="btn btn-sm btn-outline-secondary" onclick="duplicateEvent(${idx})" title="Duplicate this event">
             <i class="fas fa-copy"></i>
@@ -346,6 +350,7 @@ function openEditModal(idx) {
   document.getElementById('event-featured').checked          = !!e.featured;
   document.getElementById('event-paid').checked              = !!e.paidEvent;
   document.getElementById('event-reg-override').checked      = !!e.regOverrideOpen;
+  document.getElementById('event-hidden').checked            = !!e.hidden;
   document.getElementById('event-current-image').value       = e.image               || '';
   document.getElementById('event-image').value               = '';
   document.getElementById('event-programme-type').value      = e.programmeType       || 'general';
@@ -378,6 +383,7 @@ function duplicateEvent(idx) {
   document.getElementById('event-featured').checked           = !!e.featured;
   document.getElementById('event-paid').checked               = !!e.paidEvent;
   document.getElementById('event-reg-override').checked       = !!e.regOverrideOpen;
+  document.getElementById('event-hidden').checked             = false;
   document.getElementById('event-current-image').value        = e.image             || '';
   document.getElementById('event-image').value                = '';
   document.getElementById('event-programme-type').value       = e.programmeType     || 'general';
@@ -456,6 +462,7 @@ async function saveEvent() {
       featured:               document.getElementById('event-featured').checked,
       paidEvent:              document.getElementById('event-paid').checked,
       regOverrideOpen:        document.getElementById('event-reg-override').checked,
+      ...(document.getElementById('event-hidden').checked && { hidden: true }),
       programmeType,
       ...(joiningLink  && { joiningLink }),
       ...(document.getElementById('event-requires-knowledge').checked && { requiresKnowledgeLevel: true }),
@@ -506,6 +513,34 @@ async function deleteEvent(idx) {
   } catch (err) {
     hideLoading();
     showAlert('danger', err.message);
+  }
+}
+
+async function toggleHideEvent(idx) {
+  const e = eventsData.items[idx];
+  const nowHidden = !e.hidden;
+  eventsData.items[idx] = { ...e, ...(nowHidden ? { hidden: true } : {}) };
+  if (!nowHidden) delete eventsData.items[idx].hidden;
+
+  showLoading(nowHidden ? 'Hiding event...' : 'Showing event...');
+  try {
+    const result = await apiWriteJSON(
+      'data/events.json',
+      { items: eventsData.items },
+      eventsData.sha,
+      `Admin: ${nowHidden ? 'hide' : 'show'} event — ${e.title}`
+    );
+    eventsData.sha = result.content.sha;
+    hideLoading();
+    showAlert('success', nowHidden
+      ? `<i class="fas fa-eye-slash"></i> "${e.title}" hidden from the live site.`
+      : `<i class="fas fa-eye"></i> "${e.title}" is now visible on the live site.`
+    );
+    renderEventsList();
+  } catch (err) {
+    hideLoading();
+    showAlert('danger', err.message);
+    eventsData.items[idx] = e;
   }
 }
 
