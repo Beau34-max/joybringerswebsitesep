@@ -185,7 +185,8 @@
       "image": "images/events/mp.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "Pizza & Wrap Workshop",
