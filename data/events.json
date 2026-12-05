@@ -223,7 +223,8 @@
       "featured": false,
       "paidEvent": false,
       "regOverrideOpen": true,
-      "programmeType": "general"
+      "programmeType": "general",
+      "hidden": true
     },
     {
       "title": "Fruit Kebabs Workshop (Healthy Snacks Session) for ALL ages",
