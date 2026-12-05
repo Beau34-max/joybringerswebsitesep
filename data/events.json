@@ -151,7 +151,8 @@
       "image": "images/events/bg_3.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "ParentConnect Online Programme",
