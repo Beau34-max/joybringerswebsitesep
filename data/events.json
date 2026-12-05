@@ -398,7 +398,8 @@
       "paidEvent": false,
       "regOverrideOpen": true,
       "programmeType": "general",
-      "joiningLink": "https://teams.microsoft.com/meet/37798626870892?p=zLMiOlOI8G1t8hCdo8"
+      "joiningLink": "https://teams.microsoft.com/meet/37798626870892?p=zLMiOlOI8G1t8hCdo8",
+      "hidden": true
     }
   ]
 }
