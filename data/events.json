@@ -331,7 +331,8 @@
       "image": "images/events/event7.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "Explore the NE: Excursion to Alnwick Gardens",
