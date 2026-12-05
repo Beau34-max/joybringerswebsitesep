@@ -61,6 +61,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ev-section-sub  { font-size:.9rem; color:#555; margin-bottom:36px; }
     .ev-divider { width:48px; height:4px; background:#006526; border-radius:2px; margin:0 0 12px; }
 
+    /* ── Programme Cycle table ── */
+    .ev-cycle { padding:60px 0; background:#edf5ef; }
+    .ev-cycle-scroll { overflow-x:auto; }
+    .ev-cycle-table { width:100%; border-collapse:separate; border-spacing:0; font-size:.8rem; }
+    .ev-cycle-table th { background:#006526; color:#fff; padding:8px 10px; text-align:center; font-weight:700; font-size:.72rem; white-space:nowrap; }
+    .ev-cycle-table th:first-child { text-align:left; min-width:170px; }
+    .ev-cycle-table td { padding:7px 10px; border-bottom:1px solid #d4e8d8; color:#333; vertical-align:middle; }
+    .ev-cycle-table td:first-child { font-weight:600; color:#003d14; font-size:.8rem; }
+    .ev-cycle-table tr:last-child td { border-bottom:none; }
+    .ev-cycle-table tr:nth-child(even) td { background:rgba(0,101,38,.04); }
+    .ev-cycle-dot { display:inline-block; width:20px; height:20px; border-radius:50%; }
+    .ev-dot-green  { background:#006526; }
+    .ev-dot-blue   { background:#1a3f8f; }
+    .ev-dot-amber  { background:#b45309; }
+    .ev-dot-grey   { background:#d1d5db; }
+    .ev-cycle-legend { display:flex; flex-wrap:wrap; gap:16px; margin-top:20px; font-size:.78rem; }
+    .ev-cycle-legend-item { display:flex; align-items:center; gap:6px; }
+    .ev-cycle-legend-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+
     /* ── Event cards ── */
     .jb-ev-card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.08); display:flex; flex-direction:column; height:100%; transition:transform .2s,box-shadow .2s; }
     .jb-ev-card:hover { transform:translateY(-4px); box-shadow:0 8px 28px rgba(0,0,0,.13); }
@@ -414,6 +433,81 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <!-- ═══ FOOTER ════════════════════════════════════════════ -->
+  <!-- ══ ANNUAL PROGRAMME CYCLE ══════════════════════════════════ -->
+  <section class="ev-cycle">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="ev-divider mx-auto"></div>
+        <h2 class="ev-section-title">Annual Programme Cycle</h2>
+        <p class="ev-section-sub" style="margin-bottom:0;">How our programmes flow across the year — a consistent, structured calendar of support.</p>
+      </div>
+      <div class="ev-cycle-scroll">
+        <table class="ev-cycle-table">
+          <thead>
+            <tr>
+              <th>Programme</th>
+              <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+              <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Food &amp; Essentials Support</td>
+              <td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td>
+            </tr>
+            <tr>
+              <td>SATs &amp; GCSE Preparation</td>
+              <td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+            </tr>
+            <tr>
+              <td>Future Ready (18–25)</td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+            </tr>
+            <tr>
+              <td>Discover (Ages 7–11)</td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+            </tr>
+            <tr>
+              <td>Create (Ages 12–17)</td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+            </tr>
+            <tr>
+              <td>Holiday Skills Programme</td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+            </tr>
+            <tr>
+              <td>ParentConnect</td>
+              <td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+            </tr>
+            <tr>
+              <td>Family Fun Day</td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+            </tr>
+            <tr>
+              <td>Annual Banquet &amp; Awards</td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ev-cycle-legend mt-3">
+        <div class="ev-cycle-legend-item"><span class="ev-cycle-legend-dot ev-dot-green"></span> Basic Needs Support</div>
+        <div class="ev-cycle-legend-item"><span class="ev-cycle-legend-dot ev-dot-blue"></span> Education &amp; Youth Development</div>
+        <div class="ev-cycle-legend-item"><span class="ev-cycle-legend-dot ev-dot-amber"></span> Family &amp; Community</div>
+        <div class="ev-cycle-legend-item"><span class="ev-cycle-legend-dot ev-dot-grey"></span> Not running this month</div>
+      </div>
+    </div>
+  </section>
+
   <footer class="jb-footer">
     <div class="container">
       <div class="row mb-5">
