@@ -133,6 +133,20 @@
     .cycle-legend-item { display:flex; align-items:center; gap:6px; }
     .cycle-legend-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
 
+    /* ── Interactive cycle ── */
+    .wwd-cycle-dot.dot-clickable { cursor:pointer; transition:transform .15s, box-shadow .15s; }
+    .wwd-cycle-dot.dot-clickable:hover { transform:scale(1.4); box-shadow:0 2px 10px rgba(0,0,0,.28); }
+    .wwd-cycle-dot.dot-clickable:focus { outline:2px solid #FDDE04; outline-offset:2px; border-radius:50%; }
+    .wwd-cycle-dot.dot-past { opacity:.28; }
+    .cycle-th-current { background:#a37800 !important; }
+    .cycle-td-current { background:rgba(253,222,4,.12) !important; }
+    .wwd-prog-link { color:#003d14; text-decoration:none; font-weight:600; }
+    .wwd-prog-link:hover { color:#006526; text-decoration:underline; }
+    #wwd-cycle-tooltip { position:fixed; z-index:9999; background:#003d14; color:#fff; border-radius:10px; padding:10px 14px; font-size:.8rem; pointer-events:none; box-shadow:0 4px 20px rgba(0,0,0,.3); max-width:220px; opacity:0; transition:opacity .12s; }
+    #wwd-cycle-tooltip.tip-visible { opacity:1; }
+    #wwd-cycle-tooltip .tip-name { font-weight:700; margin-bottom:3px; font-size:.82rem; line-height:1.3; }
+    #wwd-cycle-tooltip .tip-action { color:#FDDE04; font-size:.75rem; }
+
     /* ── CTA strip ── */
     .wwd-cta { background:linear-gradient(135deg,#e8f5ee 0%,#d0eddb 55%,#c4e8d2 100%); padding:60px 0; text-align:center; border-top:1px solid #b6ddc5; }
     .wwd-cta h2 { font-size:1.9rem; font-weight:700; color:#003d14 !important; margin-bottom:10px; }
@@ -387,70 +401,112 @@
           <h2 class="wwd-section-title">Annual Programme Cycle</h2>
           <p class="wwd-section-sub" style="margin-bottom:0;">How our programmes flow across the year — giving Joybringers a consistent, structured calendar of support.</p>
         </div>
-        <div class="wwd-cycle-scroll">
-          <table class="wwd-cycle-table">
-            <thead>
-              <tr>
-                <th>Programme</th>
-                <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
-                <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Food &amp; Essentials Support</td>
-                <td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td>
-                <td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td><td><span class="wwd-cycle-dot dot-green"></span></td>
-              </tr>
-              <tr>
-                <td>SATs &amp; GCSE Preparation</td>
-                <td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-              </tr>
-              <tr>
-                <td>Future Ready (18–25)</td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-              </tr>
-              <tr>
-                <td>Discover (Ages 7–11)</td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td>
-                <td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-              </tr>
-              <tr>
-                <td>Create (Ages 12–17)</td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td>
-                <td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-              </tr>
-              <tr>
-                <td>Holiday Skills Programme</td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-blue"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-              </tr>
-              <tr>
-                <td>ParentConnect</td>
-                <td><span class="wwd-cycle-dot dot-amber"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-amber"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-amber"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-              </tr>
-              <tr>
-                <td>Family Fun Day</td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-                <td><span class="wwd-cycle-dot dot-amber"></span></td><td><span class="wwd-cycle-dot dot-amber"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-              </tr>
-              <tr>
-                <td>Annual Banquet &amp; Awards</td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-                <td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td><td><span class="wwd-cycle-dot dot-amber"></span></td><td><span class="wwd-cycle-dot dot-grey"></span></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="wwd-cycle-scroll" id="wwd-cycle-container">
+          <!-- Built dynamically by script below -->
         </div>
-        <div class="cycle-legend mt-3">
+        <div class="cycle-legend mt-3" id="wwd-cycle-legend">
           <div class="cycle-legend-item"><span class="cycle-legend-dot dot-green"></span> Basic Needs Support</div>
           <div class="cycle-legend-item"><span class="cycle-legend-dot dot-blue"></span> Education &amp; Youth Development</div>
           <div class="cycle-legend-item"><span class="cycle-legend-dot dot-amber"></span> Family &amp; Community</div>
           <div class="cycle-legend-item"><span class="cycle-legend-dot dot-grey"></span> Not running this month</div>
         </div>
+        <div id="wwd-cycle-tooltip" aria-hidden="true">
+          <div class="tip-name" id="wwd-tip-name"></div>
+          <div class="tip-action" id="wwd-tip-action"></div>
+        </div>
+        <script>
+        (function() {
+          var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          var PROGS = [
+            { name:'Food & Essentials Support', months:[1,2,3,4,5,6,7,8,9,10,11,12], color:'green', link:'/foodbank',                                      tip:'Get food support'               },
+            { name:'SATs & GCSE Preparation',   months:[1,2,3,4,5],                   color:'blue',  link:'/events',                                        tip:'Register for tuition'           },
+            { name:'Future Ready (18–25)',  months:[2,3,4],                       color:'blue',  link:'/events',                                        tip:'Register for Future Ready'      },
+            { name:'Discover (Ages 7–11)',  months:[6,7,8,9,10],                  color:'blue',  link:'/events',                                        tip:'Register for Discover'          },
+            { name:'Create (Ages 12–17)',   months:[6,7,8,9,10],                  color:'blue',  link:'/events',                                        tip:'Register for Create'            },
+            { name:'Holiday Skills Programme',  months:[2,4,6,8,10],                  color:'blue',  link:'/events',                                        tip:'Register for skills sessions'   },
+            { name:'ParentConnect',             months:[1,5,9],                        color:'amber', link:'/events?event=parentconnect-online-programme',   tip:'Register for ParentConnect'     },
+            { name:'Family Fun Day',            months:[7,8],                          color:'amber', link:'/events?event=family-picnic',                   tip:'Register for Family Fun Day'    },
+            { name:'Annual Banquet & Awards',   months:[11],                           color:'amber', link:'/awards-sponsorship',                            tip:'Find out more'                  }
+          ];
+
+          var now = new Date();
+          var currentMonth = now.getMonth() + 1;
+
+          var html = '<table class="wwd-cycle-table"><thead><tr><th>Programme</th>';
+          for (var m = 1; m <= 12; m++) {
+            if (m === currentMonth) {
+              html += '<th class="cycle-th-current">' + MONTHS[m-1] + '<span style="display:block;font-size:6px;font-weight:600;letter-spacing:.04em;margin-top:2px;">NOW</span></th>';
+            } else {
+              html += '<th>' + MONTHS[m-1] + '</th>';
+            }
+          }
+          html += '</tr></thead><tbody>';
+
+          PROGS.forEach(function(prog) {
+            html += '<tr>';
+            html += '<td><a href="' + prog.link + '" class="wwd-prog-link">' + prog.name + '</a></td>';
+            for (var m = 1; m <= 12; m++) {
+              var isActive = prog.months.indexOf(m) !== -1;
+              var tdExtra = m === currentMonth ? ' class="cycle-td-current"' : '';
+              html += '<td' + tdExtra + '>';
+              if (isActive) {
+                if (m < currentMonth) {
+                  html += '<span class="wwd-cycle-dot dot-' + prog.color + ' dot-past" title="Past"></span>';
+                } else {
+                  html += '<span class="wwd-cycle-dot dot-' + prog.color + ' dot-clickable"'
+                    + ' data-link="' + prog.link + '"'
+                    + ' data-name="' + prog.name + '"'
+                    + ' data-tip="' + prog.tip + '"'
+                    + ' tabindex="0" role="link"'
+                    + ' aria-label="' + prog.name + ': ' + prog.tip + '"'
+                    + '></span>';
+                }
+              } else {
+                html += '<span class="wwd-cycle-dot dot-grey"></span>';
+              }
+              html += '</td>';
+            }
+            html += '</tr>';
+          });
+          html += '</tbody></table>';
+
+          document.getElementById('wwd-cycle-container').innerHTML = html;
+
+          var tooltip  = document.getElementById('wwd-cycle-tooltip');
+          var tipName  = document.getElementById('wwd-tip-name');
+          var tipAct   = document.getElementById('wwd-tip-action');
+
+          function positionTip(e) {
+            var x = e.clientX + 16, y = e.clientY - 14;
+            if (x + 240 > window.innerWidth)  x = e.clientX - 240;
+            if (y + 72  > window.innerHeight) y = e.clientY - 72;
+            tooltip.style.left = x + 'px';
+            tooltip.style.top  = y + 'px';
+          }
+
+          document.querySelectorAll('.dot-clickable').forEach(function(dot) {
+            dot.addEventListener('mouseenter', function(e) {
+              tipName.textContent = dot.dataset.name;
+              tipAct.textContent  = dot.dataset.tip + ' →';
+              tooltip.classList.add('tip-visible');
+              positionTip(e);
+            });
+            dot.addEventListener('mousemove', positionTip);
+            dot.addEventListener('mouseleave', function() {
+              tooltip.classList.remove('tip-visible');
+            });
+            dot.addEventListener('click', function() {
+              window.location.href = dot.dataset.link;
+            });
+            dot.addEventListener('keydown', function(e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.location.href = dot.dataset.link;
+              }
+            });
+          });
+        })();
+        </script>
       </div>
     </section>
 
