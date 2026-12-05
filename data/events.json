@@ -12,6 +12,108 @@
       "regOverrideOpen": false
     },
     {
+      "title": "Annual Banquet & Awards Ceremony 2027",
+      "date": "2027-12-04",
+      "time": "12:00 PM",
+      "venue": "TBC – Newcastle upon Tyne",
+      "description": "Join us for our annual celebration of impact — recognising outstanding volunteers, young achievers, partners and community supporters who have made a difference throughout the year. An evening of gratitude, inspiration and community. Dress code: Corporate / Black Tie.",
+      "image": "images/Award.jpg",
+      "featured": true,
+      "paidEvent": false,
+      "regOverrideOpen": false
+    },
+    {
+      "title": "SATs & GCSE Preparation 2027",
+      "date": "2027-01-02",
+      "time": "Every Saturday, Jan–May 2027 | 11:00 AM",
+      "venue": "Suite 3, Neon, Quorum Business Park, NE12 8BU",
+      "description": "Free weekly SATs and GCSE preparation sessions every Saturday from January through to May. Delivered by experienced volunteers and tutors, each session helps young people build confidence, practise key skills and prepare effectively for their exams. Open to all — no booking required after initial registration.",
+      "image": "images/co5.jpg",
+      "featured": false,
+      "paidEvent": false,
+      "regOverrideOpen": false
+    },
+    {
+      "title": "Future Ready Programme 2027 (Ages 18–25)",
+      "date": "2027-02-06",
+      "time": "Every Saturday, Feb–Apr 2027 | 11:00 AM",
+      "venue": "Suite 3, Neon, Quorum Business Park, NE12 8BU",
+      "description": "The Future Ready programme supports young adults aged 18–25 to build practical life and career skills — from CV writing and interview preparation to digital skills and enterprise thinking. Sessions run every Saturday from February through to April. Free and open to all young adults in the North East.",
+      "image": "images/co12.jpg",
+      "featured": false,
+      "paidEvent": false,
+      "regOverrideOpen": false
+    },
+    {
+      "title": "ParentConnect Online Programme — January 2027",
+      "date": "2027-01-30",
+      "time": "11:00 AM – 12:30 PM",
+      "venue": "Online via Microsoft Teams",
+      "description": "ParentConnect is a supportive online programme for mums, dads, single parents, and carers of all backgrounds. This January session will offer practical discussions, helpful tips, and real conversations about supporting children, strengthening families, and helping young people grow in confidence.",
+      "image": "images/events/parentconnect.jpeg",
+      "featured": false,
+      "paidEvent": false,
+      "regOverrideOpen": false,
+      "joiningLink": "https://teams.microsoft.com/meet/37798626870892?p=zLMiOlOI8G1t8hCdo8"
+    },
+    {
+      "title": "ParentConnect Online Programme — May 2027",
+      "date": "2027-05-29",
+      "time": "11:00 AM – 12:30 PM",
+      "venue": "Online via Microsoft Teams",
+      "description": "ParentConnect is a supportive online programme for mums, dads, single parents, and carers of all backgrounds. This May session will offer practical discussions, helpful tips, and real conversations about supporting children, strengthening families, and helping young people grow in confidence.",
+      "image": "images/events/parentconnect.jpeg",
+      "featured": false,
+      "paidEvent": false,
+      "regOverrideOpen": false,
+      "joiningLink": "https://teams.microsoft.com/meet/37798626870892?p=zLMiOlOI8G1t8hCdo8"
+    },
+    {
+      "title": "Discover Programme 2027 (Ages 7–11)",
+      "date": "2027-06-05",
+      "time": "Every Saturday, Jun–Oct 2027 | 11:00 AM",
+      "venue": "Suite 3, Neon, Quorum Business Park, NE12 8BU",
+      "description": "The Discover programme runs every Saturday from June to October for children aged 7–11. Each session is packed with creative, educational and confidence-building activities designed to spark curiosity and help every child find their strengths. Free and welcoming to all.",
+      "image": "images/events/bg_3.jpg",
+      "featured": false,
+      "paidEvent": false,
+      "regOverrideOpen": false
+    },
+    {
+      "title": "Create Programme 2027 (Ages 12–17)",
+      "date": "2027-06-05",
+      "time": "Every Saturday, Jun–Oct 2027 | 11:00 AM",
+      "venue": "Suite 3, Neon, Quorum Business Park, NE12 8BU",
+      "description": "The Create programme runs every Saturday from June to October for young people aged 12–17. Sessions explore coding, digital media, art, life skills and more — all designed to build real, transferable skills in a fun and inspiring environment. Free and open to all young people in the North East.",
+      "image": "images/co12.jpg",
+      "featured": false,
+      "paidEvent": false,
+      "regOverrideOpen": false
+    },
+    {
+      "title": "Family Fun Day 2027",
+      "date": "2027-06-05",
+      "time": "2:00 PM – 5:00 PM",
+      "venue": "TBC – Newcastle upon Tyne",
+      "description": "A fun-filled afternoon for the whole family — games, activities, food, and great company. Come together with the Joybringers community for a memorable summer celebration. Suitable for all ages. Free entry.",
+      "image": "images/events/rp.jpg",
+      "featured": true,
+      "paidEvent": false,
+      "regOverrideOpen": false
+    },
+    {
+      "title": "ParentConnect Online Programme — September 2027",
+      "date": "2027-09-26",
+      "time": "11:00 AM – 12:30 PM",
+      "venue": "Online via Microsoft Teams",
+      "description": "ParentConnect is a supportive online programme for mums, dads, single parents, and carers of all backgrounds. This September session will offer practical discussions, helpful tips, and real conversations about supporting children, strengthening families, and helping young people grow in confidence.",
+      "image": "images/events/parentconnect.jpeg",
+      "featured": false,
+      "paidEvent": false,
+      "regOverrideOpen": false,
+      "joiningLink": "https://teams.microsoft.com/meet/37798626870892?p=zLMiOlOI8G1t8hCdo8"
+    },
+    {
       "title": "Banquet & Awards Ceremony",
       "date": "2026-11-28",
       "time": "01:00 PM",
