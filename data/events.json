@@ -15,13 +15,14 @@
     {
       "title": "Annual Banquet & Awards Ceremony 2027",
       "date": "2027-12-04",
-      "time": "12:00 PM",
-      "venue": "TBC – Newcastle upon Tyne",
+      "time": "4:00 PM",
+      "venue": "The Light Box, Quorum Business Park, Benton Ln, Newcastle upon Tyne NE12 8BT",
       "description": "Join us for our annual celebration of impact — recognising outstanding volunteers, young achievers, partners and community supporters who have made a difference throughout the year. An evening of gratitude, inspiration and community. Dress code: Corporate / Black Tie.",
       "image": "images/Award.jpg",
       "featured": true,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "programmeType": "general"
     },
     {
       "title": "SATs & GCSE Preparation 2027",
