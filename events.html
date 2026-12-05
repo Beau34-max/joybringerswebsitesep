@@ -80,6 +80,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .ev-cycle-legend-item { display:flex; align-items:center; gap:6px; }
     .ev-cycle-legend-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
 
+    /* ── Interactive cycle ── */
+    .ev-cycle-dot.ev-dot-clickable { cursor:pointer; transition:transform .15s, box-shadow .15s; }
+    .ev-cycle-dot.ev-dot-clickable:hover { transform:scale(1.4); box-shadow:0 2px 10px rgba(0,0,0,.28); }
+    .ev-cycle-dot.ev-dot-clickable:focus { outline:2px solid #FDDE04; outline-offset:2px; border-radius:50%; }
+    .ev-cycle-dot.ev-dot-past { opacity:.28; }
+    .ev-cycle-th-current { background:#a37800 !important; }
+    .ev-cycle-td-current { background:rgba(253,222,4,.12) !important; }
+    .ev-prog-link { color:#003d14; text-decoration:none; font-weight:600; }
+    .ev-prog-link:hover { color:#006526; text-decoration:underline; }
+    #ev-cycle-tooltip { position:fixed; z-index:9999; background:#003d14; color:#fff; border-radius:10px; padding:10px 14px; font-size:.8rem; pointer-events:none; box-shadow:0 4px 20px rgba(0,0,0,.3); max-width:220px; opacity:0; transition:opacity .12s; }
+    #ev-cycle-tooltip.tip-visible { opacity:1; }
+    #ev-cycle-tooltip .tip-name { font-weight:700; margin-bottom:3px; font-size:.82rem; line-height:1.3; }
+    #ev-cycle-tooltip .tip-action { color:#FDDE04; font-size:.75rem; }
+
     /* ── Event cards ── */
     .jb-ev-card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.08); display:flex; flex-direction:column; height:100%; transition:transform .2s,box-shadow .2s; }
     .jb-ev-card:hover { transform:translateY(-4px); box-shadow:0 8px 28px rgba(0,0,0,.13); }
@@ -441,63 +455,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="ev-section-title">Annual Programme Cycle</h2>
         <p class="ev-section-sub" style="margin-bottom:0;">How our programmes flow across the year — a consistent, structured calendar of support.</p>
       </div>
-      <div class="ev-cycle-scroll">
-        <table class="ev-cycle-table">
-          <thead>
-            <tr>
-              <th>Programme</th>
-              <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
-              <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Food &amp; Essentials Support</td>
-              <td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td><td><span class="ev-cycle-dot ev-dot-green"></span></td>
-            </tr>
-            <tr>
-              <td>SATs &amp; GCSE Preparation</td>
-              <td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-            </tr>
-            <tr>
-              <td>Future Ready (18–25)</td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-            </tr>
-            <tr>
-              <td>Discover (Ages 7–11)</td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-            </tr>
-            <tr>
-              <td>Create (Ages 12–17)</td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-            </tr>
-            <tr>
-              <td>Holiday Skills Programme</td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-blue"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-            </tr>
-            <tr>
-              <td>ParentConnect</td>
-              <td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-            </tr>
-            <tr>
-              <td>Family Fun Day</td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-            </tr>
-            <tr>
-              <td>Annual Banquet &amp; Awards</td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-              <td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td><td><span class="ev-cycle-dot ev-dot-amber"></span></td><td><span class="ev-cycle-dot ev-dot-grey"></span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="ev-cycle-scroll" id="ev-cycle-container">
+        <!-- Built dynamically by script below -->
       </div>
       <div class="ev-cycle-legend mt-3">
         <div class="ev-cycle-legend-item"><span class="ev-cycle-legend-dot ev-dot-green"></span> Basic Needs Support</div>
@@ -505,6 +464,95 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="ev-cycle-legend-item"><span class="ev-cycle-legend-dot ev-dot-amber"></span> Family &amp; Community</div>
         <div class="ev-cycle-legend-item"><span class="ev-cycle-legend-dot ev-dot-grey"></span> Not running this month</div>
       </div>
+      <div id="ev-cycle-tooltip" aria-hidden="true">
+        <div class="tip-name" id="ev-tip-name"></div>
+        <div class="tip-action" id="ev-tip-action"></div>
+      </div>
+      <script>
+      (function() {
+        var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var PROGS = [
+          { name:'Food & Essentials Support', months:[1,2,3,4,5,6,7,8,9,10,11,12], color:'green', link:'/foodbank',                                      tip:'Get food support'               },
+          { name:'SATs & GCSE Preparation',   months:[1,2,3,4,5],                   color:'blue',  link:'/events',                                        tip:'Register for tuition'           },
+          { name:'Future Ready (18–25)',  months:[2,3,4],                       color:'blue',  link:'/events',                                        tip:'Register for Future Ready'      },
+          { name:'Discover (Ages 7–11)',  months:[6,7,8,9,10],                  color:'blue',  link:'/events',                                        tip:'Register for Discover'          },
+          { name:'Create (Ages 12–17)',   months:[6,7,8,9,10],                  color:'blue',  link:'/events',                                        tip:'Register for Create'            },
+          { name:'Holiday Skills Programme',  months:[2,4,6,8,10],                  color:'blue',  link:'/events',                                        tip:'Register for skills sessions'   },
+          { name:'ParentConnect',             months:[1,5,9],                        color:'amber', link:'/events?event=parentconnect-online-programme',   tip:'Register for ParentConnect'     },
+          { name:'Family Fun Day',            months:[7,8],                          color:'amber', link:'/events?event=family-picnic',                   tip:'Register for Family Fun Day'    },
+          { name:'Annual Banquet & Awards',   months:[11],                           color:'amber', link:'/awards-sponsorship',                            tip:'Find out more'                  }
+        ];
+
+        var currentMonth = new Date().getMonth() + 1;
+
+        var html = '<table class="ev-cycle-table"><thead><tr><th>Programme</th>';
+        for (var m = 1; m <= 12; m++) {
+          if (m === currentMonth) {
+            html += '<th class="ev-cycle-th-current">' + MONTHS[m-1] + '<span style="display:block;font-size:6px;font-weight:600;letter-spacing:.04em;margin-top:2px;">NOW</span></th>';
+          } else {
+            html += '<th>' + MONTHS[m-1] + '</th>';
+          }
+        }
+        html += '</tr></thead><tbody>';
+
+        PROGS.forEach(function(prog) {
+          html += '<tr>';
+          html += '<td><a href="' + prog.link + '" class="ev-prog-link">' + prog.name + '</a></td>';
+          for (var m = 1; m <= 12; m++) {
+            var isActive = prog.months.indexOf(m) !== -1;
+            var tdExtra = m === currentMonth ? ' class="ev-cycle-td-current"' : '';
+            html += '<td' + tdExtra + '>';
+            if (isActive) {
+              if (m < currentMonth) {
+                html += '<span class="ev-cycle-dot ev-dot-' + prog.color + ' ev-dot-past"></span>';
+              } else {
+                html += '<span class="ev-cycle-dot ev-dot-' + prog.color + ' ev-dot-clickable"'
+                  + ' data-link="' + prog.link + '"'
+                  + ' data-name="' + prog.name + '"'
+                  + ' data-tip="' + prog.tip + '"'
+                  + ' tabindex="0" role="link"'
+                  + ' aria-label="' + prog.name + ': ' + prog.tip + '"'
+                  + '></span>';
+              }
+            } else {
+              html += '<span class="ev-cycle-dot ev-dot-grey"></span>';
+            }
+            html += '</td>';
+          }
+          html += '</tr>';
+        });
+        html += '</tbody></table>';
+
+        document.getElementById('ev-cycle-container').innerHTML = html;
+
+        var tooltip = document.getElementById('ev-cycle-tooltip');
+        var tipName = document.getElementById('ev-tip-name');
+        var tipAct  = document.getElementById('ev-tip-action');
+
+        function positionTip(e) {
+          var x = e.clientX + 16, y = e.clientY - 14;
+          if (x + 240 > window.innerWidth)  x = e.clientX - 240;
+          if (y + 72  > window.innerHeight) y = e.clientY - 72;
+          tooltip.style.left = x + 'px';
+          tooltip.style.top  = y + 'px';
+        }
+
+        document.querySelectorAll('#ev-cycle-container .ev-dot-clickable').forEach(function(dot) {
+          dot.addEventListener('mouseenter', function(e) {
+            tipName.textContent = dot.dataset.name;
+            tipAct.textContent  = dot.dataset.tip + ' →';
+            tooltip.classList.add('tip-visible');
+            positionTip(e);
+          });
+          dot.addEventListener('mousemove', positionTip);
+          dot.addEventListener('mouseleave', function() { tooltip.classList.remove('tip-visible'); });
+          dot.addEventListener('click', function() { window.location.href = dot.dataset.link; });
+          dot.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.href = dot.dataset.link; }
+          });
+        });
+      })();
+      </script>
     </div>
   </section>
 
