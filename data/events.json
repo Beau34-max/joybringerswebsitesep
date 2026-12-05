@@ -6,10 +6,11 @@
       "time": "12:00 PM",
       "venue": "TBC – Newcastle upon Tyne",
       "description": "Our flagship showcase celebrating the creativity, talent, and innovation of children and young people across our programmes. From performances and art to tech projects and entrepreneurial ideas — this is a day to be inspired and amazed. Open to the whole community. Free entry.",
-      "image": "images/Award.jpg",
+      "image": "images/events/annual-multitalent-innovation-show-1796487288746.jpeg",
       "featured": true,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "programmeType": "general"
     },
     {
       "title": "Annual Banquet & Awards Ceremony 2027",
