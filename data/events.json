@@ -213,7 +213,8 @@
       "regOverrideOpen": true,
       "programmeType": "workshop",
       "requiresKnowledgeLevel": true,
-      "preEventInfo": "Please bring camera or its accesories only if you have"
+      "preEventInfo": "Please bring camera or its accesories only if you have",
+      "hidden": true
     },
     {
       "title": "Multi-Skilled Workshop (Ages 7-15, 16-25)",
