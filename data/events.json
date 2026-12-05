@@ -198,7 +198,8 @@
       "featured": false,
       "paidEvent": false,
       "regOverrideOpen": false,
-      "programmeType": "general"
+      "programmeType": "general",
+      "hidden": true
     },
     {
       "title": "Photography & Video Editing Training (Free)",
