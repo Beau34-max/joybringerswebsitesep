@@ -342,7 +342,8 @@
       "image": "images/event-2.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "Practical Multiskilled Training for Young People",
