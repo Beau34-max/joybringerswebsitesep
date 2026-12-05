@@ -174,7 +174,8 @@
       "image": "images/events/rp.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "Explore Sunderland: Excursion to Mowbray Park",
