@@ -298,7 +298,8 @@
       "image": "images/ff3.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "One Month Free French/German Lesson",
