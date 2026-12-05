@@ -252,7 +252,8 @@
       "image": "images/events/da2.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "ONE MONTH CODING & Data CLASS",
