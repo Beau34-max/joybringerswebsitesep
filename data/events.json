@@ -24,14 +24,15 @@
     },
     {
       "title": "SATs & GCSE Preparation 2027",
-      "date": "2027-01-02",
-      "time": "Every Saturday, Jan–May 2027 | 11:00 AM",
+      "date": "2027-04-10",
+      "time": "12:00 Noon - 4:00 PM",
       "venue": "Suite 3, Neon, Quorum Business Park, NE12 8BU",
-      "description": "Free weekly SATs and GCSE preparation sessions every Saturday from January through to May. Delivered by experienced volunteers and tutors, each session helps young people build confidence, practise key skills and prepare effectively for their exams. Open to all — no booking required after initial registration.",
+      "description": "Free SATs and GCSE preparation sessions. Delivered by experienced volunteers and tutors, each session helps young people build confidence, practise key skills and prepare effectively for their exams. Open to all",
       "image": "images/co5.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "programmeType": "general"
     },
     {
       "title": "Future Ready Programme 2027 (Ages 18–25)",
