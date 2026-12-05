@@ -309,7 +309,8 @@
       "image": "images/events/event-1.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "Explore the NE: Excursion to Beamish",
