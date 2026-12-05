@@ -40,12 +40,13 @@
       "title": "Future Ready Programme 2027 (Ages 18–25)",
       "date": "2027-02-06",
       "time": "Every Saturday, Feb–Apr 2027 | 11:00 AM",
-      "venue": "Suite 3, Neon, Quorum Business Park, NE12 8BU",
+      "venue": "The Light Box, Quorum Business Park, Benton Ln, Newcastle upon Tyne NE12 8EU",
       "description": "The Future Ready programme supports young adults aged 18–25 to build practical life and career skills — from CV writing and interview preparation to digital skills and enterprise thinking. Sessions run every Saturday from February through to April. Free and open to all young adults in the North East.",
       "image": "images/co12.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "programmeType": "general"
     },
     {
       "title": "ParentConnect Online Programme — January 2027",
