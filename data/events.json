@@ -274,7 +274,8 @@
       "image": "images/banq.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "One Day Free Multiskilled Workshop (Scratch Coding Bootcamp)",
