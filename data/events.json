@@ -87,12 +87,13 @@
       "title": "Create Programme 2027 (Ages 12–17)",
       "date": "2027-06-05",
       "time": "Every Saturday, Jun–Oct 2027 | 11:00 AM",
-      "venue": "Suite 3, Neon, Quorum Business Park, NE12 8BU",
+      "venue": "The Light Box, Quorum Business Park, Benton Ln, Newcastle upon Tyne NE12 8EU",
       "description": "The Create programme runs every Saturday from June to October for young people aged 12–17. Sessions explore coding, digital media, art, life skills and more — all designed to build real, transferable skills in a fun and inspiring environment. Free and open to all young people in the North East.",
       "image": "images/co12.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "programmeType": "general"
     },
     {
       "title": "Family Fun Day 2027",
