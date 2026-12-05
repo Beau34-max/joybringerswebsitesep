@@ -75,12 +75,13 @@
       "title": "Discover Programme 2027 (Ages 7–11)",
       "date": "2027-06-05",
       "time": "Every Saturday, Jun–Oct 2027 | 11:00 AM",
-      "venue": "Suite 3, Neon, Quorum Business Park, NE12 8BU",
+      "venue": "The Light Box, Quorum Business Park, Benton Ln, Newcastle upon Tyne NE12 8EU",
       "description": "The Discover programme runs every Saturday from June to October for children aged 7–11. Each session is packed with creative, educational and confidence-building activities designed to spark curiosity and help every child find their strengths. Free and welcoming to all.",
       "image": "images/events/bg_3.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "programmeType": "general"
     },
     {
       "title": "Create Programme 2027 (Ages 12–17)",
