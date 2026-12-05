@@ -287,7 +287,8 @@
       "image": "images/events/event-6.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "Outdoor Picnic & Games for Young People",
