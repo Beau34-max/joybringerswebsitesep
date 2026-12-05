@@ -353,7 +353,8 @@
       "image": "images/events/event4.jpg",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "Multiskilled Workshop",
