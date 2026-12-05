@@ -263,7 +263,8 @@
       "image": "images/events/code.png",
       "featured": false,
       "paidEvent": false,
-      "regOverrideOpen": false
+      "regOverrideOpen": false,
+      "hidden": true
     },
     {
       "title": "BANQUET & AWARDS NIGHT",
