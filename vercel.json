@@ -36,6 +36,7 @@
     { "source": "/home-digital-learning", "destination": "/home-digital-learning.html" },
     { "source": "/policies", "destination": "/policies.html" },
     { "source": "/api/send-confirmation", "destination": "/api/send-confirmation.js" },
+    { "source": "/api/send-festival-registration", "destination": "/api/send-festival-registration.js" },
     { "source": "/api/success-stories", "destination": "/api/success-stories.js" },
     { "source": "/api/generate-story-cron", "destination": "/api/generate-story-cron.js" },
     { "source": "/api/digital-learning-checkout", "destination": "/api/digital-learning-checkout.js" },

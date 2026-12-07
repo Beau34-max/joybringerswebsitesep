@@ -603,16 +603,16 @@
     </div>
   </section>
 
-  <!-- ══ EXPRESSION OF INTEREST FORM ═══════════════════════════ -->
+  <!-- ══ REGISTRATION FORM ═════════════════════════════════════ -->
   <section class="ttif-form-section" id="register">
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-8">
           <div class="text-center mb-5">
-            <p class="ttif-section-label" style="justify-content:center;">Get Involved</p>
-            <h2 class="ttif-section-title">Express Your Interest</h2>
+            <p class="ttif-section-label" style="justify-content:center;">Register Now</p>
+            <h2 class="ttif-section-title">Register for the Festival</h2>
             <p class="ttif-body-text" style="max-width:500px;margin:0 auto;">
-              The festival takes place on <strong style="color:#fff;">Saturday 19 June 2027</strong> at the <strong style="color:#fff;">3rd Floor, The Light Box Q2, Quorum Business Park, Newcastle NE12 8EU</strong>. Full programme details will be confirmed soon — register your interest now and we will be in touch as soon as tickets and exhibitor places open.
+              The festival takes place on <strong style="color:#fff;">Saturday 19 June 2027</strong> at <strong style="color:#fff;">3rd Floor, The Light Box Q2, Quorum Business Park, Newcastle NE12 8EU</strong>. Register below — you will receive a confirmation email with your booking reference.
             </p>
           </div>
 
@@ -620,8 +620,9 @@
             <!-- Success message -->
             <div class="ttif-form-success" id="ttif-success">
               <i class="fas fa-check-circle"></i>
-              <h4>Thank you — we have your interest!</h4>
-              <p>We will be in touch as soon as registration opens for the Tyne &amp; Tees Impact Festival 2027.<br>In the meantime, follow us on social media for updates.</p>
+              <h4>Registration confirmed!</h4>
+              <p id="ttif-success-ref" style="font-size:1rem;color:#1ab3c8;font-weight:700;margin-bottom:8px;"></p>
+              <p>A confirmation email has been sent to you. We look forward to seeing you on 19 June 2027.<br>In the meantime, follow us on social media for updates.</p>
             </div>
 
             <!-- Form -->
@@ -661,7 +662,7 @@
               </div>
 
               <div class="form-group">
-                <span class="ttif-involve-label">I am interested in attending as: <span style="color:var(--ff-teal-lt);">*</span></span>
+                <span class="ttif-involve-label">I am registering as: <span style="color:var(--ff-teal-lt);">*</span></span>
                 <div class="ttif-involve-grid">
                   <label class="ttif-involve-opt">
                     <input type="checkbox" name="involvement" value="Attendee">
@@ -680,7 +681,7 @@
                     <span><i class="fas fa-coins mr-1" style="color:var(--ff-gold);"></i> Sponsor or Funder</span>
                   </label>
                   <label class="ttif-involve-opt">
-                    <input type="checkbox" name="involvement" value="Partnership opportunity">
+                    <input type="checkbox" name="involvement" value="Partnership Opportunity">
                     <span><i class="fas fa-handshake mr-1" style="color:var(--ff-teal-lt);"></i> Partnership Opportunity</span>
                   </label>
                   <label class="ttif-involve-opt">
@@ -691,18 +692,18 @@
               </div>
 
               <div class="form-group">
-                <label for="ttif-message">Tell us more <span style="color:var(--ff-muted);font-weight:400;">(optional)</span></label>
-                <textarea class="form-control" id="ttif-message" name="message" rows="4" placeholder="Share anything you would like us to know — your organisation's work, what you hope to gain, or how you would like to contribute."></textarea>
+                <label for="ttif-message">Anything else you would like us to know <span style="color:var(--ff-muted);font-weight:400;">(optional)</span></label>
+                <textarea class="form-control" id="ttif-message" name="message" rows="4" placeholder="Your organisation's work, what you hope to gain, how you would like to contribute, accessibility needs, etc."></textarea>
               </div>
 
               <div id="ttif-form-error" style="display:none;color:#f87171;font-size:.85rem;margin-bottom:16px;padding:12px;background:rgba(248,113,113,.1);border-radius:8px;border:1px solid rgba(248,113,113,.25);"></div>
 
-              <button type="submit" class="btn-ff-submit">
+              <button type="submit" class="btn-ff-submit" id="ttif-submit-btn">
                 <i class="fas fa-paper-plane"></i>
-                Submit Expression of Interest
+                <span id="ttif-submit-label">Complete Registration</span>
               </button>
               <p style="font-size:.78rem;color:var(--ff-muted);margin-top:14px;text-align:center;">
-                By submitting you agree to Joybringers storing your details in line with our <a href="/privacy" style="color:var(--ff-teal-lt);">Privacy Policy</a>.
+                By registering you agree to Joybringers storing your details in line with our <a href="/privacy" style="color:var(--ff-teal-lt);">Privacy Policy</a>.
               </p>
             </form>
           </div>
@@ -839,39 +840,84 @@
       $('#ftco-navbar').addClass('jb-solid');
     });
 
-    // Form handler — wire to Formspree or Supabase when ready
-    document.getElementById('ttif-form').addEventListener('submit', function(e) {
+    document.getElementById('ttif-form').addEventListener('submit', async function(e) {
       e.preventDefault();
-      var errEl = document.getElementById('ttif-form-error');
+      var errEl  = document.getElementById('ttif-form-error');
+      var btnLbl = document.getElementById('ttif-submit-label');
+      var btn    = document.getElementById('ttif-submit-btn');
       errEl.style.display = 'none';
 
-      var name = document.getElementById('ttif-name').value.trim();
-      var org  = document.getElementById('ttif-org').value.trim();
-      var email = document.getElementById('ttif-email').value.trim();
-      var checked = document.querySelectorAll('input[name="involvement"]:checked');
+      // Collect values
+      var fullName = document.getElementById('ttif-name').value.trim();
+      var org      = document.getElementById('ttif-org').value.trim();
+      var email    = document.getElementById('ttif-email').value.trim();
+      var phone    = document.getElementById('ttif-phone').value.trim();
+      var role     = document.getElementById('ttif-role').value.trim();
+      var message  = document.getElementById('ttif-message').value.trim();
+      var checked  = [...document.querySelectorAll('input[name="involvement"]:checked')].map(function(c){ return c.value; });
 
-      if (!name || !org || !email) {
+      // Validation
+      if (!fullName || !org || !email) {
         errEl.textContent = 'Please fill in your name, organisation and email address.';
-        errEl.style.display = 'block';
-        return;
+        errEl.style.display = 'block'; return;
       }
       if (!email.includes('@') || !email.includes('.')) {
         errEl.textContent = 'Please enter a valid email address.';
-        errEl.style.display = 'block';
-        return;
+        errEl.style.display = 'block'; return;
       }
       if (checked.length === 0) {
-        errEl.textContent = 'Please select at least one type of involvement.';
-        errEl.style.display = 'block';
-        return;
+        errEl.textContent = 'Please select at least one registration type.';
+        errEl.style.display = 'block'; return;
       }
 
-      // Show success state
-      document.getElementById('ttif-form').style.display = 'none';
-      document.getElementById('ttif-success').style.display = 'block';
+      // Split full name into first / last
+      var nameParts = fullName.split(' ');
+      var firstName = nameParts[0];
+      var lastName  = nameParts.slice(1).join(' ');
 
-      // Scroll to success message
-      document.getElementById('ttif-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      btn.disabled = true;
+      btnLbl.textContent = 'Submitting…';
+
+      try {
+        var resp = await fetch('/api/send-festival-registration', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            first_name:   firstName,
+            last_name:    lastName,
+            organisation: org,
+            role:         role,
+            email:        email,
+            phone:        phone,
+            involvement:  checked,
+            message:      message
+          })
+        });
+
+        var result = await resp.json();
+
+        if (!resp.ok) {
+          errEl.textContent = result.error || 'Something went wrong — please try again or email info@joybringerscharity.org.';
+          errEl.style.display = 'block';
+          btn.disabled = false;
+          btnLbl.textContent = 'Complete Registration';
+          return;
+        }
+
+        // Show success
+        if (result.booking_ref) {
+          document.getElementById('ttif-success-ref').textContent = 'Booking reference: ' + result.booking_ref;
+        }
+        document.getElementById('ttif-form').style.display = 'none';
+        document.getElementById('ttif-success').style.display = 'block';
+        document.getElementById('ttif-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      } catch (err) {
+        errEl.textContent = 'Connection error — please check your internet and try again.';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btnLbl.textContent = 'Complete Registration';
+      }
     });
   </script>
 
