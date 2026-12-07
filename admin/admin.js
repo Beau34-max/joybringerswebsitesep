@@ -673,6 +673,16 @@ async function loadContentTab() {
     renderPartnersEditor(data.items || []);
   } catch (_) {}
 
+  /* festival page settings */
+  try {
+    const { data, sha } = await apiReadJSON('data/festival.json');
+    contentShas.festival = sha;
+    document.getElementById('festival-venue').value        = data.venue        || '';
+    document.getElementById('festival-date').value         = data.date         || '';
+    document.getElementById('festival-reg-open').checked   = data.registration_open !== false;
+    document.getElementById('festival-announcement').value = data.announcement  || '';
+  } catch (_) {}
+
   /* foodbank impact */
   try {
     const { data, sha } = await apiReadJSON('data/foodbank-impact.json');
@@ -684,6 +694,22 @@ async function loadContentTab() {
     document.getElementById('fb-impact-meals').value       = data.meals_provided        || '';
     document.getElementById('fb-impact-co2').value         = data.co2_saved_kg          || '';
   } catch (_) {}
+}
+
+async function saveFestivalSettings() {
+  showLoading('Saving...');
+  try {
+    const payload = {
+      venue:             document.getElementById('festival-venue').value.trim(),
+      date:              document.getElementById('festival-date').value.trim(),
+      registration_open: document.getElementById('festival-reg-open').checked,
+      announcement:      document.getElementById('festival-announcement').value.trim()
+    };
+    const r = await apiWriteJSON('data/festival.json', payload, contentShas.festival, 'Admin: update festival page settings');
+    contentShas.festival = r.content.sha;
+    hideLoading();
+    showAlert('success', '<i class="fas fa-check-circle"></i> Festival settings saved! Goes live in ~1 minute.');
+  } catch (err) { hideLoading(); showAlert('danger', err.message); }
 }
 
 async function saveFoodbankImpact() {

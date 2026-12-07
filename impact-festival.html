@@ -836,6 +836,61 @@
   <script src="js/main.js"></script>
 
   <script>
+    /* ── Festival page settings (data/festival.json) ── */
+    (async function() {
+      try {
+        const r    = await fetch('/data/festival.json?v=' + Date.now());
+        const cfg  = await r.json();
+
+        /* Announcement banner */
+        if (cfg.announcement) {
+          var banner = document.createElement('div');
+          banner.id  = 'ttif-announcement';
+          banner.style.cssText = 'background:var(--ff-gold);color:#0a1628;text-align:center;font-size:.85rem;font-weight:700;padding:10px 20px;position:relative;z-index:1001;';
+          banner.textContent = cfg.announcement;
+          document.body.insertBefore(banner, document.body.firstChild);
+        }
+
+        /* Hero eyebrow location + date */
+        var eyebrow = document.querySelector('.ttif-hero-eyebrow');
+        if (eyebrow && cfg.venue) {
+          var shortVenue = cfg.venue.split(',').slice(0, 2).join(',');
+          eyebrow.innerHTML = '<i class="fas fa-map-marker-alt" style="font-size:.7rem;"></i> '
+            + shortVenue + ' &nbsp;&middot;&nbsp; ' + (cfg.date || '19 June 2027');
+        }
+
+        /* Meta date pill */
+        var metaDate = document.querySelector('.ttif-meta-item strong');
+        if (metaDate && cfg.date) metaDate.textContent = cfg.date;
+
+        /* Meta venue block */
+        var metaItems = document.querySelectorAll('.ttif-meta-item');
+        if (metaItems.length >= 2 && cfg.venue) {
+          var parts = cfg.venue.split(',');
+          var line1 = parts[0].trim();
+          var line2 = parts.slice(1).join(',').trim();
+          var venueEl = metaItems[1].querySelector('strong');
+          var venueSmall = metaItems[1].querySelector('span');
+          if (venueEl)    venueEl.textContent = line1;
+          if (venueSmall) venueSmall.textContent = line2;
+        }
+
+        /* Form section intro */
+        var formIntro = document.querySelector('.ttif-form-section .ttif-body-text');
+        if (formIntro && cfg.venue && cfg.date) {
+          formIntro.innerHTML = 'The festival takes place on <strong style="color:#fff;">' + cfg.date + '</strong> at <strong style="color:#fff;">' + cfg.venue + '</strong>. Register below — you will receive a confirmation email with your booking reference.';
+        }
+
+        /* Registration open/closed toggle */
+        if (cfg.registration_open === false) {
+          var formWrap = document.querySelector('.ttif-form-wrap');
+          if (formWrap) {
+            formWrap.innerHTML = '<div style="text-align:center;padding:48px 24px;"><i class="fas fa-clock" style="font-size:2.5rem;color:var(--ff-teal-lt);margin-bottom:16px;display:block;"></i><h4 style="font-family:\'Space Grotesk\',sans-serif;color:#fff;margin-bottom:8px;">Registration Opening Soon</h4><p style="color:var(--ff-muted);max-width:380px;margin:0 auto;">Registration for the Tyne &amp; Tees Impact Festival 2027 is not yet open. Check back soon or follow us on social media for updates.</p></div>';
+          }
+        }
+      } catch(_) { /* silently ignore — page works fine with hardcoded defaults */ }
+    })();
+
     $(document).ready(function(){
       $('#ftco-navbar').addClass('jb-solid');
     });

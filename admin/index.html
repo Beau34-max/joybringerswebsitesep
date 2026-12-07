@@ -458,6 +458,47 @@
           </div>
         </div>
 
+        <!-- Festival Page Settings -->
+        <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFestival">
+              <i class="fas fa-star text-warning me-2"></i> Impact Festival 2027 — Page Settings
+            </button>
+          </h2>
+          <div id="collapseFestival" class="accordion-collapse collapse">
+            <div class="accordion-body">
+              <p class="text-muted small mb-3">Controls the <a href="/impact-festival" target="_blank">Impact Festival page</a>. The event card in the Events tab controls what shows in the events list — these settings control the festival's own dedicated page.</p>
+
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" role="switch" id="festival-reg-open">
+                <label class="form-check-label fw-semibold" for="festival-reg-open">Registration form open</label>
+                <div class="form-text">When off, the form is hidden and a "Registration opening soon" message is shown instead.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Venue</label>
+                <input type="text" class="form-control" id="festival-venue" placeholder="3rd Floor, The Light Box Q2, ...">
+                <div class="form-text">Shown on the page and in registration confirmation emails.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Date display text</label>
+                <input type="text" class="form-control" id="festival-date" placeholder="Saturday, 19 June 2027">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Announcement banner <span class="text-muted fw-normal">(optional)</span></label>
+                <input type="text" class="form-control" id="festival-announcement" placeholder="e.g. Speaker applications now open — apply by 31 Jan 2027">
+                <div class="form-text">Leave blank to hide the banner. Shown at the top of the festival page.</div>
+              </div>
+
+              <button class="btn btn-success" onclick="saveFestivalSettings()">
+                <i class="fas fa-save"></i> Save Festival Settings
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Foodbank Impact -->
         <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
           <h2 class="accordion-header">
