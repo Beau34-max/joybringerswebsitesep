@@ -46,6 +46,7 @@
       "featured": true,
       "paidEvent": false,
       "regOverrideOpen": true,
+      "regLink": "/impact-festival#register",
       "programmeType": "general"
     },
     {

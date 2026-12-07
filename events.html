@@ -787,7 +787,9 @@ function eventCard(e, isUpcoming) {
             </ul>
             <p class="jb-ev-desc">${e.description}</p>
             <div class="jb-ev-footer">
-              <button class="btn btn-success btn-sm"
+              ${e.regLink
+                ? `<a href="${e.regLink}" class="btn btn-success btn-sm"><i class="fas fa-ticket-alt mr-1"></i>Register Now</a>`
+                : `<button class="btn btn-success btn-sm"
                 data-toggle="modal" data-target="#registerModal"
                 data-title="${e.title}"
                 data-date="${e.date}"
@@ -800,7 +802,7 @@ function eventCard(e, isUpcoming) {
                 data-requires-knowledge="${e.requiresKnowledgeLevel === true}"
                 data-pre-event-info="${(e.preEventInfo || '').replace(/"/g, '&quot;')}">
                 <i class="fas fa-ticket-alt mr-1"></i>Register Now
-              </button>
+              </button>`}
             </div>
           </div>
         </div>
