@@ -37,6 +37,19 @@
       "programmeType": "general"
     },
     {
+      "title": "Tyne & Tees Impact Festival 2027",
+      "date": "2027-06-19",
+      "time": "All Day | Doors Open 9:00 AM",
+      "venue": "Venue TBC – North East England",
+      "description": "A landmark one-day festival bringing together charities, social enterprises, funders, community leaders and businesses to connect, collaborate and create lasting change. Hosted by Joybringers. Featuring workshops, networking, funding insights, showcases, inspiring speakers and an impact celebration. All are welcome — free entry.",
+      "image": "images/co12.jpg",
+      "featured": true,
+      "paidEvent": false,
+      "regOverrideOpen": true,
+      "regLink": "/impact-festival",
+      "programmeType": "general"
+    },
+    {
       "title": "Annual MultiTalent & Innovation Show",
       "date": "2027-10-23",
       "time": "2:00 PM",
