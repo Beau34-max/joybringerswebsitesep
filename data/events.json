@@ -449,6 +449,18 @@
       "programmeType": "general",
       "joiningLink": "https://teams.microsoft.com/meet/37798626870892?p=zLMiOlOI8G1t8hCdo8",
       "hidden": true
+    },
+    {
+      "title": "Young Media Makers – Learning, Leading and Giving Back",
+      "date": "2027-04-03",
+      "time": "",
+      "venue": "Quorum Business Park, Newcastle",
+      "description": "A free, youth-led volunteering project for young people aged 10–16 to develop practical skills in sound management, music, photography, video recording and screen presentations while supporting community events.\nLearn new skills, make friends and make a difference in your community",
+      "image": "images/events/young-media-makers-learning-leading-and-giving-back-1798016748825.jpeg",
+      "featured": false,
+      "paidEvent": false,
+      "regOverrideOpen": false,
+      "programmeType": "general"
     }
   ]
 }
